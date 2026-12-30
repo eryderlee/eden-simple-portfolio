@@ -133,7 +133,7 @@ export default function Contact() {
 
   // Scramble hover: two parallel runs for the email so the red `@`
   // between them stays static, one for the Send button.
-  const emailLeftScramble  = useScrambleHover('eden');
+  const emailLeftScramble  = useScrambleHover(EMAIL_USER);
   const emailRightScramble = useScrambleHover(EMAIL_DOMAIN);
   const sendScramble       = useScrambleHover('Send');
 

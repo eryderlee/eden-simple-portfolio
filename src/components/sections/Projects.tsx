@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useScrambleHover } from '@/components/ui/ScrambleLink';
 import { Backlight } from '@/registry/magicui/backlight';
+import { STUDIO_URL } from '@/lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,7 +86,7 @@ const PROJECTS: Project[] = [
     description:
       'My studio. Premium websites, custom client dashboards and automation for local service businesses across Australia.',
     tech: ['Next.js', 'Astro', 'Cloudflare', 'SEO'],
-    url: 'https://ryderdigital.studio',
+    url: STUDIO_URL,
     category: 'Web',
   },
   {
@@ -354,7 +355,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     description: "The dashboard my studio's clients log in to. Enquiries, bookings, jobs, phone, ad results and monthly reports in one place, with each business kept separate. Shown here on demo data.",
     tech: ['Next.js 16', 'Prisma', 'PostgreSQL', 'NextAuth', 'Stripe', 'Sentry'],
     links: [
-      { label: 'Visit the Studio', url: 'https://ryderdigital.studio' },
+      { label: 'Visit the Studio', url: STUDIO_URL },
     ],
     status: 'LIVE PRODUCT',
     statusColor: 'bg-[#22c55e]',

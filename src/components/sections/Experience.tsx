@@ -125,7 +125,7 @@ export default function Experience() {
         const t = duration === 0 ? 1 : Math.min(1, elapsed / duration);
         const currentPct = t * nowPct;
         const monthIdx = (currentPct / 100) * span;
-        const yr = Math.min(year, 2021 + Math.floor(monthIdx / 12));
+        const yr = Math.min(year, 2021 + Math.floor(monthIdx / 12 + 1e-9));
         sweepYearEl!.textContent = String(yr);
         if (sweepEl) {
           sweepEl.style.left = `${currentPct}%`;

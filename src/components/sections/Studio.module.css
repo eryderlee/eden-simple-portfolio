@@ -243,7 +243,7 @@
   }
 
   .frame img {
-    width: 800px;
+    width: max(800px, calc(100% + 148px));
     max-width: none;
     margin: -34px 0 0 -148px;
   }
