@@ -14,7 +14,7 @@
   inset: -300px 0 -320px;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1; /* over the red scroll line, so it never strikes through the text */
 }
 
 /* Soft gradients rather than CSS blur: these layers are very tall, and a
