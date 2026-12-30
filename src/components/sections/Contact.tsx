@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { useScrambleHover } from '@/components/ui/ScrambleLink';
 import PixelSwap from '@/components/ui/PixelSwap';
+import CurrentYear from '@/components/ui/CurrentYear';
+import { EMAIL, EMAIL_DOMAIN, EMAIL_USER } from '@/lib/site';
 
 /* ──────────────────────────────────────────────────────────────────
    Drop-in replacement for components/sections/Contact.tsx
@@ -131,8 +133,8 @@ export default function Contact() {
 
   // Scramble hover: two parallel runs for the email so the red `@`
   // between them stays static, one for the Send button.
-  const emailLeftScramble  = useScrambleHover('eden');
-  const emailRightScramble = useScrambleHover('ryderlee.me');
+  const emailLeftScramble  = useScrambleHover(EMAIL_USER);
+  const emailRightScramble = useScrambleHover(EMAIL_DOMAIN);
   const sendScramble       = useScrambleHover('Send');
 
   const onEmailEnter = useCallback(() => {
@@ -289,7 +291,7 @@ export default function Contact() {
   const onPixelDone = useCallback(() => {
     setPixelPlaying(false);
     const sigLine = name ? `\n\n— ${name}` : '';
-    window.location.href = `mailto:eden@ryderlee.me?subject=${encodeURIComponent(
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
       subj || 'Hello',
     )}&body=${encodeURIComponent(body + sigLine)}`;
   }, [name, subj, body]);
@@ -390,7 +392,7 @@ export default function Contact() {
         <div className="crv">
           <a
             ref={emailRef}
-            href="mailto:eden@ryderlee.me"
+            href={`mailto:${EMAIL}`}
             className="crv-email"
             data-ripple-target="true"
             onMouseEnter={onEmailEnter}
@@ -404,9 +406,9 @@ export default function Contact() {
 
             <span className="crv-email-key">Write to me at</span>
             <span className="crv-email-val" data-ripple-target="true">
-              <span ref={emailLeftScramble.spanRef}>eden</span>
+              <span ref={emailLeftScramble.spanRef}>{EMAIL_USER}</span>
               <span className="crv-at">@</span>
-              <span ref={emailRightScramble.spanRef}>ryderlee.me</span>
+              <span ref={emailRightScramble.spanRef}>{EMAIL_DOMAIN}</span>
               <span className="crv-email-underline" />
             </span>
             {/* This is the anchor ScrollLine.tsx targets. Its TOP edge sits
@@ -448,7 +450,7 @@ export default function Contact() {
         <form id="contact-form" className="fm-man" onSubmit={handleSubmit} data-cursor="FILL OUT THE FORM!" data-ripple-target="true">
           <header className="fm-man-head" data-ripple-target="true">
             <span className="fm-man-stamp">EMAIL · 0001</span>
-            <span className="fm-man-date">2026 · POINT COOK, VIC</span>
+            <span className="fm-man-date"><CurrentYear /> · POINT COOK, VIC</span>
           </header>
 
           <div className="fm-man-row" data-ripple-target="true">
@@ -537,7 +539,7 @@ export default function Contact() {
             <div className="fm-man fm-man-sent h-full" data-cursor="EMAIL DISPATCHED" data-ripple-target="true">
               <header className="fm-man-head">
                 <span className="fm-man-stamp">EMAIL · 0001 — DISPATCHED</span>
-                <span className="fm-man-date">2026 · POINT COOK, VIC</span>
+                <span className="fm-man-date"><CurrentYear /> · POINT COOK, VIC</span>
               </header>
               <div className="fm-man-sent-body">
                 <span className="fm-man-sent-mark">✓</span>
@@ -1120,7 +1122,7 @@ const contactStyles = `
       letter-spacing: 0.24em;
     }
     #contact .crv-email-val  {
-      font-size: clamp(1.4rem, 7vw, 2rem);
+      font-size: clamp(1rem, 6vw, 2rem);
       letter-spacing: -0.02em;
       white-space: nowrap;
     }

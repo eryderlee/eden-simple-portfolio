@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
 import Navbar from '@/components/layout/Navbar';
 import CustomCursor from '@/components/ui/CustomCursor';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const inter = Inter({
@@ -17,7 +18,6 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ryderlee.me';
 const SITE_TITLE = 'Eden Ryder Lee — Full-Stack Developer & Automation Architect';
 const SITE_DESCRIPTION =
   'Full-Stack Developer & Automation Architect building exceptional web experiences and automating complex workflows.';

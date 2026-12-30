@@ -5,11 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 interface Props {
   opacity?: number;
   /**
-   * Height of the bottom fade overlay as a CSS length (e.g. "120px").
-   * A black gradient is layered over the ASCII at the bottom of the host,
-   * transparent at the top of the ramp → solid black at the very bottom.
-   * Using an overlay (rather than a mask) avoids iOS Safari's spotty
-   * mask-composite behaviour.
+   * Height of the bottom fade as a CSS length (e.g. "120px").
+   * The ASCII fades to transparent so the Studio glow can show through.
+   * This mask sits on the outer box, apart from the side mask, because iOS
+   * Safari is unreliable at combining two masks on one element.
    */
   maskBottom?: string;
 }
@@ -635,8 +634,15 @@ export default function AsciiBackground({ opacity = 0.18, maskBottom }: Props) {
   const sideMask =
     'linear-gradient(to right, black 0%, black 18%, transparent 36%, transparent 64%, black 82%, black 100%)';
 
+  const bottomMask = maskBottom
+    ? `linear-gradient(to bottom, black calc(100% - ${maskBottom}), transparent calc(100% - 60px))`
+    : undefined;
+
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div
+      className="absolute inset-0 overflow-hidden pointer-events-none"
+      style={{ maskImage: bottomMask, WebkitMaskImage: bottomMask }}
+    >
       <div
         ref={containerRef}
         className="absolute inset-0"
@@ -647,17 +653,6 @@ export default function AsciiBackground({ opacity = 0.18, maskBottom }: Props) {
           WebkitMaskImage: sideMask,
         }}
       />
-
-      {maskBottom && (
-        <div
-          aria-hidden="true"
-          className="absolute left-0 right-0 bottom-0 pointer-events-none"
-          style={{
-            height: maskBottom,
-            background: 'linear-gradient(to bottom, transparent 0%, #000 100%)',
-          }}
-        />
-      )}
     </div>
   );
 }

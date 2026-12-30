@@ -1,0 +1,242 @@
+/* The one light section on a black site. The crimson and cream layers reach
+   past the section on both sides, so the studio's look seeps into About and
+   Projects instead of sitting in a box. */
+.section {
+  position: relative;
+  padding-top: 300px;
+  overflow-x: clip; /* the dragon hangs off the right edge */
+  color: #1a1a1a;
+}
+
+/* ── The bleed ─────────────────────────────────────────────── */
+.bleed {
+  position: absolute;
+  inset: -300px 0 -320px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1; /* over the red scroll line, so it never strikes through the text */
+}
+
+/* Soft gradients rather than CSS blur: these layers are very tall, and a
+   blurred element this size is expensive to repaint on phones. */
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 400px at 22% 560px, rgba(142, 32, 32, 0.95), rgba(120, 25, 25, 0.55) 45%, transparent 100%),
+    radial-gradient(ellipse 65% 380px at 88% 640px, rgba(165, 52, 44, 0.9), rgba(120, 25, 25, 0.5) 45%, transparent 100%),
+    radial-gradient(ellipse 75% 460px at 12% calc(100% - 640px), rgba(142, 32, 32, 0.95), rgba(92, 16, 16, 0.55) 50%, transparent 100%),
+    radial-gradient(ellipse 70% 460px at 92% calc(100% - 600px), rgba(120, 25, 25, 0.95), rgba(67, 11, 11, 0.55) 50%, transparent 100%);
+}
+
+.cream {
+  position: absolute;
+  inset: 430px 0 620px;
+  background: #faf9f5 url('/images/ryder-gradient.webp') center / cover;
+  -webkit-mask-image: radial-gradient(ellipse 95% 50% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.82) 74%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 50% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.82) 74%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
+}
+
+/* ── Content ───────────────────────────────────────────────── */
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.dragon {
+  position: absolute;
+  top: -95px;
+  right: -110px;
+  width: 500px;
+  height: auto;
+}
+
+.copy {
+  position: relative;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: #5c1010;
+}
+
+.title {
+  font-weight: 500;
+  font-size: clamp(5.25rem, 14.2vw, 12.75rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+}
+
+.title span,
+.title em {
+  display: block;
+}
+
+.title em {
+  padding-left: 0.42em;
+  color: #781919;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-top: 64px;
+}
+
+.lede {
+  max-width: 17em;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  padding: 12px 22px;
+  border: 1px solid #781919;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.primary {
+  background: #781919;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #5c1010;
+}
+
+.secondary {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+.secondary:hover {
+  background: #1a1a1a;
+  color: #faf9f5;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 3px;
+}
+
+.shot {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, calc(100% - 80px));
+  margin: 64px auto 0;
+}
+
+.frame {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 50px 110px rgba(67, 11, 11, 0.55), 0 0 0 1px rgba(120, 25, 25, 0.25);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  padding: 26px 0 90px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #e0b9ae;
+}
+
+@media (max-width: 1100px) {
+  .dragon {
+    width: 38vw;
+    right: -40px;
+    top: -60px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-top: 230px;
+  }
+
+  .glow {
+    background:
+      radial-gradient(ellipse 110% 300px at 20% 500px, rgba(142, 32, 32, 0.95), rgba(120, 25, 25, 0.5) 45%, transparent 100%),
+      radial-gradient(ellipse 100% 280px at 95% 560px, rgba(165, 52, 44, 0.85), rgba(120, 25, 25, 0.45) 45%, transparent 100%),
+      radial-gradient(ellipse 130% 340px at 30% calc(100% - 540px), rgba(142, 32, 32, 0.95), rgba(92, 16, 16, 0.55) 50%, transparent 100%);
+  }
+
+  .cream {
+    inset: 390px 0 520px;
+    -webkit-mask-image: radial-gradient(ellipse 160% 50% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.8) 79%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+    mask-image: radial-gradient(ellipse 160% 50% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.8) 79%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
+  }
+
+  .inner {
+    padding: 0 22px;
+  }
+
+  .dragon {
+    width: 62vw;
+    max-width: 300px;
+    right: -70px;
+    top: -105px;
+  }
+
+  .title {
+    font-size: clamp(4.4rem, 21vw, 7rem);
+  }
+
+  .title em {
+    padding-left: 0.1em;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 36px;
+  }
+
+  .lede {
+    font-size: 1.55rem;
+  }
+
+  .shot {
+    width: calc(100% - 28px);
+    margin-top: 50px;
+  }
+
+  /* A whole desktop screen is unreadable this small, so show the busy half. */
+  .frame {
+    height: 320px;
+    border-radius: 12px;
+  }
+
+  .frame img {
+    width: max(800px, calc(100% + 122px));
+    max-width: none;
+    margin: -30px 0 0 -122px;
+  }
+
+  .caption {
+    padding-bottom: 60px;
+  }
+}

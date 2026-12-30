@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import CurrentYear from '@/components/ui/CurrentYear';
 
 const NAME = 'EDEN RYDER LEE';
 
@@ -105,7 +106,7 @@ export default function Hero() {
         Portfolio v3 Simple
       </span>
       <span className="absolute top-[5.5rem] right-8 text-[0.6rem] tracking-[0.25em] uppercase text-[#f0f0f0]/20 font-sans">
-        2026
+        <CurrentYear />
       </span>
 
       {/* Main content */}

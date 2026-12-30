@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import ScrambleLink from '@/components/ui/ScrambleLink';
 
-const NAV_LINKS = ['About', 'Projects', 'Skills', 'Experience', 'Contact'];
+const NAV_LINKS = ['About', 'Studio', 'Projects', 'Skills', 'Experience', 'Contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +37,7 @@ export default function Navbar() {
         />
 
         {/* Col 2: Desktop links — naturally centered */}
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-10">
           {NAV_LINKS.map((link) => (
             <li key={link}>
               <ScrambleLink
