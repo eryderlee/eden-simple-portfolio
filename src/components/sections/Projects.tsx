@@ -348,7 +348,55 @@ const WORKFLOWS: Workflow[] = [
 const FEATURED_ITEMS: FeaturedItem[] = [
   {
     id: 'F01',
-    label: 'FLAGSHIP · WEB + AI',
+    label: 'FLAGSHIP · CLIENT DASHBOARD',
+    labelColor: 'text-[#3b82f6]',
+    name: 'Ryder Digital Client Dashboard',
+    description: "The dashboard my studio's clients log in to. Enquiries, bookings, jobs, phone, ad results and monthly reports in one place, with each business kept separate. Shown here on demo data.",
+    tech: ['Next.js 16', 'Prisma', 'PostgreSQL', 'NextAuth', 'Stripe', 'Sentry'],
+    links: [
+      { label: 'Visit the Studio', url: 'https://ryderdigital.studio' },
+    ],
+    status: 'LIVE PRODUCT',
+    statusColor: 'bg-[#22c55e]',
+    aspectRatio: '16:9',
+    mediaLabel: 'Meta ads report',
+    mediaFile: 'client dashboard, demo data',
+    imageSrc: '/images/ryder-dashboard-ads.webp',
+    isHero: true,
+  },
+  {
+    id: 'F02',
+    label: 'WEB · CLIENT SITE',
+    labelColor: 'text-[#3b82f6]',
+    name: 'R Dhillon & Co',
+    description: 'Chartered accountants in the Hills District. Built end to end for local search: schema-marked service pages, transparent pricing, and contrast plus breadcrumb checks that gate every deploy.',
+    tech: ['Astro', 'Cloudflare Pages', 'Playwright', 'Local SEO'],
+    links: [{ label: 'View Site', url: 'https://dhillonco.com.au' }],
+    status: 'LIVE SITE',
+    statusColor: 'bg-[#22c55e]',
+    aspectRatio: '16:9',
+    mediaLabel: 'Autoplays when in view',
+    mediaFile: 'dhillonco.com.au — full page capture',
+    videoSrc: '/videos/featured/r-dhillon-co.mp4',
+  },
+  {
+    id: 'F03',
+    label: 'PRODUCT · AI SYSTEMS',
+    labelColor: 'text-[#a855f7]',
+    name: 'Vortex AI OS',
+    description: 'An operating system I built for running AI coding agents: a live work board, scheduled agent loops, a manager that proposes changes for approval, and a hardened headless runner behind it. Shown here on demo data.',
+    tech: ['React', 'TypeScript', 'Vite', 'Fastify', 'Claude Code'],
+    links: [],
+    status: 'INTERNAL TOOL',
+    statusColor: 'bg-[#a855f7]',
+    aspectRatio: '16:9',
+    mediaLabel: 'Autoplays when in view',
+    mediaFile: 'vortex — panel tour, demo data',
+    videoSrc: '/videos/featured/vortex-ai-os.mp4',
+  },
+  {
+    id: 'F04',
+    label: 'WEB + AI',
     labelColor: 'text-[#3b82f6]',
     name: 'Baseaim Digital Product Suite',
     description: 'End-to-end operating surface for an accounting agency — marketing landing page, client dashboard, AI voice agent, RAG chatbot, automated SEO blog pipeline, and CRM automations all in one product.',
@@ -368,7 +416,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     isHero: true,
   },
   {
-    id: 'F02',
+    id: 'F05',
     label: 'AI · VOICE AGENT',
     labelColor: 'text-[#22c55e]',
     name: 'Baseaim AI Voice Agent',
@@ -385,14 +433,14 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     imageSrc: '/images/voice agent.webp',
   },
   {
-    id: 'F03',
+    id: 'F06',
     label: 'AUTOMATION · LEAD GEN',
     labelColor: 'text-[#22c55e]',
     name: 'LinkedIn Lead Builder',
     description: 'n8n workflow that builds targeted LinkedIn lead lists without Apollo. Runs as a repeatable pipeline in production.',
     tech: ['n8n', 'LinkedIn', 'Google Sheets'],
     links: [
-      { label: 'Watch on YouTube', url: 'https://youtu.be/EYBaiGxH_p0' },
+      { label: 'Watch on YouTube', url: 'https://youtu.be/JDOyEhj5dRE' },
     ],
     status: 'N8N WORKFLOW',
     statusColor: 'bg-[#22c55e]',
@@ -402,7 +450,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     youtubeId: 'JDOyEhj5dRE',
   },
   {
-    id: 'F04',
+    id: 'F07',
     label: 'WEB · CLIENT SITE',
     labelColor: 'text-[#3b82f6]',
     name: 'CYS Accountants',
@@ -417,7 +465,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     videoSrc: '/videos/featured/cys%20accountants.mp4',
   },
   {
-    id: 'F05',
+    id: 'F08',
     label: 'WEB · E-COMMERCE',
     labelColor: 'text-[#3b82f6]',
     name: 'CoFarming Hub',
@@ -434,7 +482,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     videoSrc: '/videos/featured/cofarming%20hub.mp4',
   },
   {
-    id: 'F06',
+    id: 'F09',
     label: 'AUTOMATION · CONTENT',
     labelColor: 'text-[#22c55e]',
     name: 'Automated SEO Blog Pipeline',
@@ -451,11 +499,11 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     youtubeId: 'jkhtsGHUk6U',
   },
   {
-    id: 'F07',
+    id: 'F10',
     label: 'ACADEMIC · RESEARCH',
     labelColor: 'text-[#a855f7]',
     name: 'Crypto Remittances Research',
-    description: 'METIS 2023 publication on cryptocurrency viability for Myanmar remittances. Economic modelling + fieldwork.',
+    description: 'METIS 2023 publication on cryptocurrency viability for Myanmar remittances. Desk research and economic modelling.',
     tech: ['Research', 'Economics', 'Published'],
     links: [
       { label: 'Read Paper', url: 'https://docs.google.com/document/d/1r77tB9lwZQAZku50E_SEkxzufMP1kafA/edit?usp=sharing&ouid=104048869544003020764&rtpof=true&sd=true' },
@@ -469,7 +517,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     redBorder: true,
   },
   {
-    id: 'F08',
+    id: 'F11',
     label: 'AUTOMATION · CLIENT',
     labelColor: 'text-[#22c55e]',
     name: 'SignNow Contract Generator',
@@ -484,7 +532,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     imageSrc: '/images/sign now automation.webp',
   },
   {
-    id: 'F09',
+    id: 'F12',
     label: 'WEB · FULL-STACK',
     labelColor: 'text-[#3b82f6]',
     name: 'Airtable Clone',
@@ -517,36 +565,6 @@ const FEATURED_ITEMS: FeaturedItem[] = [
       'Loading states throughout',
       'Goal: 1M+ rows with no performance degradation',
     ],
-  },
-  {
-    id: 'F10',
-    label: 'WEB · CLIENT SITE',
-    labelColor: 'text-[#3b82f6]',
-    name: 'R Dhillon & Co',
-    description: 'Chartered accountants in the Hills District. Built end to end for local search: schema-marked service pages, transparent pricing, and contrast plus breadcrumb checks that gate every deploy.',
-    tech: ['Astro', 'Cloudflare Pages', 'Playwright', 'Local SEO'],
-    links: [{ label: 'View Site', url: 'https://dhillonco.com.au' }],
-    status: 'LIVE SITE',
-    statusColor: 'bg-[#22c55e]',
-    aspectRatio: '16:9',
-    mediaLabel: 'Autoplays when in view',
-    mediaFile: 'dhillonco.com.au — full page capture',
-    videoSrc: '/videos/featured/r-dhillon-co.mp4',
-  },
-  {
-    id: 'F11',
-    label: 'PRODUCT · AI SYSTEMS',
-    labelColor: 'text-[#a855f7]',
-    name: 'Vortex AI OS',
-    description: 'An operating system I built for running AI coding agents: a live work board, scheduled agent loops, a manager that proposes changes for approval, and a hardened headless runner behind it. Shown here on demo data.',
-    tech: ['React', 'TypeScript', 'Vite', 'Fastify', 'Claude Code'],
-    links: [],
-    status: 'INTERNAL TOOL',
-    statusColor: 'bg-[#a855f7]',
-    aspectRatio: '16:9',
-    mediaLabel: 'Autoplays when in view',
-    mediaFile: 'vortex — panel tour, demo data',
-    videoSrc: '/videos/featured/vortex-ai-os.mp4',
   },
 ];
 
@@ -1143,7 +1161,7 @@ function FeaturedCard({ item }: { item: FeaturedItem }) {
             className="object-cover"
             style={{ objectPosition: '50% 97%' }}
             loading="lazy"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+            sizes={isHero ? '(max-width: 1152px) 100vw, 1088px' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px'}
           />
         ) : youtubeId ? (
           <YouTubeFacade youtubeId={youtubeId} />
@@ -1253,7 +1271,7 @@ function FeaturedCard({ item }: { item: FeaturedItem }) {
                 <span ref={closeRef}>CLOSE</span>
               </button>
               <p className="font-mono text-[0.6rem] tracking-[0.25em] text-[#e63946]/60 uppercase mb-2">
-                F09 · Requirements for Passing
+                {id} · Requirements for Passing
               </p>
               <div className="flex items-end justify-between pr-16">
                 <h2 className="font-display font-black text-[1.4rem] leading-tight text-[#f0f0f0]">
@@ -1514,7 +1532,7 @@ export default function Projects() {
     <section
       ref={sectionRef}
       id="projects"
-      className="section-grain relative min-h-screen bg-black pt-24 pb-12 md:pt-32 md:pb-10 border-t border-white/[0.04] px-5"
+      className="section-grain relative min-h-screen bg-gradient-to-b from-transparent to-black to-[480px] pt-24 pb-12 md:pt-32 md:pb-10 px-5"
     >
 
 

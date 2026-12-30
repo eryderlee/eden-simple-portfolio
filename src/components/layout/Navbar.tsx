@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import ScrambleLink from '@/components/ui/ScrambleLink';
 
-const NAV_LINKS = ['About', 'Projects', 'Skills', 'Experience', 'Contact'];
+const NAV_LINKS = ['About', 'Studio', 'Projects', 'Skills', 'Experience', 'Contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

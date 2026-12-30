@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next';
 
+const builtAt = new Date();
+
 const nextConfig: NextConfig = {
+  // Lets prerendered dates match on first paint. See src/lib/useCurrentMonth.ts.
+  env: {
+    NEXT_PUBLIC_BUILD_MONTH: String(builtAt.getFullYear() * 12 + builtAt.getMonth()),
+  },
   images: {
     remotePatterns: [
       {

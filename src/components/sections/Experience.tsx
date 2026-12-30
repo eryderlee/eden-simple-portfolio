@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useCurrentMonth } from '@/lib/useCurrentMonth';
 
 /* ───────────────────────────────────────────── */
 /* Types & Data                                    */
@@ -13,7 +14,7 @@ interface Role {
   org: string;
   type: Exclude<RoleType, 'cert'>;
   start: number; // month index from Jan 2021 = 0
-  end: number;
+  end: number | null; // null = still going, drawn up to today
   active: boolean;
   period: string;
   desc: string;
@@ -28,18 +29,16 @@ interface Cert {
   desc: string;
 }
 
-const SPAN = 71; // Jan 2021 (0) → Dec 2026 (71)
 const mIdx = (y: number, mo: number) => (y - 2021) * 12 + mo;
-const pct = (mi: number) => (mi / SPAN) * 100;
 
 const ROLES: Role[] = [
   { name: 'IB Studies',    org: 'Queensland Academy of Health Science', type: 'edu',     start: mIdx(2021, 0),  end: mIdx(2023, 11), active: false, period: '2021 to 2023',         desc: 'International Baccalaureate. High grade. Dragon dancing, tai chi, badminton, volleyball, jiu-jitsu on the side.' },
   { name: 'Chef',          org: 'Sushi Train',                            type: 'service', start: mIdx(2022, 11), end: mIdx(2023, 11), active: false, period: 'Dec 2022 to Dec 2023', desc: 'Year of night shifts through high school. Where the work-under-pressure habit started.' },
-  { name: 'BSc Computing', org: 'University of Melbourne',                type: 'edu',     start: mIdx(2024, 0),  end: mIdx(2026, 7),  active: true,  period: '2024 to Present',      desc: 'Computing & Software Systems undergrad. Concurrent with everything else listed here.' },
-  { name: 'Founder',       org: 'Ryder Digital',                          type: 'work',    start: mIdx(2024, 0),  end: mIdx(2026, 7),  active: true,  period: '2024 to Present',      desc: 'My own studio. Premium sites, custom client dashboards and automation for local service businesses. Started freelance as RyderAgency, now runs as Ryder Digital.' },
+  { name: 'BSc Computing', org: 'University of Melbourne',                type: 'edu',     start: mIdx(2024, 0),  end: null,           active: true,  period: '2024 to Present',      desc: 'Computing & Software Systems undergrad. Concurrent with everything else listed here.' },
+  { name: 'Founder',       org: 'Ryder Digital',                          type: 'work',    start: mIdx(2024, 0),  end: null,           active: true,  period: '2024 to Present',      desc: 'My own studio. Premium sites, custom client dashboards and automation for local service businesses. Started freelance as RyderAgency, now runs as Ryder Digital.' },
   { name: 'Waiter',        org: 'Jade Stream',                            type: 'service', start: mIdx(2024, 7),  end: mIdx(2024, 11), active: false, period: 'Aug to Dec 2024',      desc: 'Service shifts while at uni. Paid rent.' },
   { name: 'CTO',           org: 'Baseaim',                                type: 'work',    start: mIdx(2025, 5),  end: mIdx(2026, 5),  active: false, period: 'Jun 2025 to Jun 2026',  desc: 'Marketing agency for accountants. Built the AI chatbot, voice agent, automated CRM, 93 n8n workflows shipped.' },
-  { name: 'Partner',       org: 'CoFarming-Hub',                          type: 'work',    start: mIdx(2025, 0),  end: mIdx(2026, 7),  active: true,  period: '2025 to Present',      desc: 'Sustainable agriculture startup. Website, e-commerce, investor decks, business systems.' },
+  { name: 'Partner',       org: 'CoFarming-Hub',                          type: 'work',    start: mIdx(2025, 0),  end: null,           active: true,  period: '2025 to Present',      desc: 'Sustainable agriculture startup. Website, e-commerce, investor decks, business systems.' },
 ];
 
 const CERTS: Cert[] = [
@@ -49,7 +48,6 @@ const CERTS: Cert[] = [
   { name: 'Lyra Certified',  type: 'cert', at: mIdx(2026, 2), period: 'Mar 2026', badge: 'Top 5%', desc: 'Lyra Certified Full-Stack Engineer · Top 5% in cohort.' },
 ];
 
-const NOW_PCT = pct(mIdx(2026, 7));
 const SWEEP_DURATION = 5500;
 
 /* ───────────────────────────────────────────── */
@@ -57,6 +55,15 @@ const SWEEP_DURATION = 5500;
 /* ───────────────────────────────────────────── */
 
 export default function Experience() {
+  /* The timeline runs from Jan 2021 to the end of the current year, so it
+     moves on by itself. */
+  const { year, month } = useCurrentMonth();
+  const now = mIdx(year, month);
+  const span = mIdx(year + 1, 0);
+  const pct = (mi: number) => (mi / span) * 100;
+  const nowPct = pct(now);
+  const years = Array.from({ length: year - 2020 }, (_, i) => 2021 + i);
+
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const tlBodyRef = useRef<HTMLDivElement>(null);
@@ -116,9 +123,9 @@ export default function Experience() {
       function tick(now: number) {
         const elapsed = now - start;
         const t = duration === 0 ? 1 : Math.min(1, elapsed / duration);
-        const currentPct = t * NOW_PCT;
-        const monthIdx = (currentPct / 100) * SPAN;
-        const yr = Math.min(2026, 2021 + Math.floor(monthIdx / 12));
+        const currentPct = t * nowPct;
+        const monthIdx = (currentPct / 100) * span;
+        const yr = Math.min(year, 2021 + Math.floor(monthIdx / 12));
         sweepYearEl!.textContent = String(yr);
         if (sweepEl) {
           sweepEl.style.left = `${currentPct}%`;
@@ -175,7 +182,7 @@ export default function Experience() {
       io.disconnect();
       revealIO.disconnect();
     };
-  }, []);
+  }, [nowPct, span, year]);
 
   return (
     <section
@@ -218,8 +225,8 @@ export default function Experience() {
         >
           {/* Header */}
           <div className="relative h-10 border-b border-white/[0.06] bg-black/20">
-            {[2021, 2022, 2023, 2024, 2025, 2026].map((y, i) => {
-              const isLast = i === 6 - 1;
+            {years.map((y, i) => {
+              const isLast = i === years.length - 1;
               return (
                 <div
                   key={y}
@@ -243,7 +250,7 @@ export default function Experience() {
             <div
               ref={sweepLineRef}
               className="sweep-line"
-              style={{ left: 0, ['--now-left' as string]: `${NOW_PCT}%` }}
+              style={{ left: 0, ['--now-left' as string]: `${nowPct}%` }}
             >
               <span ref={sweepYearRef} className="sweep-year">2021</span>
             </div>
@@ -254,10 +261,8 @@ export default function Experience() {
             ref={tlBodyRef}
             className="relative py-4"
           >
-            {/* Column dividers aligned to the year-header borders. The previous
-                CSS gradient repeated at 20% but the years sit at 18.5/36.9/55.4
-                /73.8/92.3, they didn't line up. */}
-            {[2022, 2023, 2024, 2025, 2026].map((y) => (
+            {/* Column dividers aligned to the year-header borders. */}
+            {years.slice(1).map((y) => (
               <div
                 key={`divider-${y}`}
                 aria-hidden="true"
@@ -271,10 +276,10 @@ export default function Experience() {
                   className="tl-bar"
                   data-type={r.type}
                   data-start-pct={pct(r.start)}
-                  data-end-pct={pct(r.end)}
+                  data-end-pct={pct(r.end ?? now)}
                   style={{
                     left: `${pct(r.start)}%`,
-                    width: `${pct(r.end - r.start)}%`,
+                    width: `${pct((r.end ?? now) - r.start)}%`,
                   }}
                   onMouseEnter={(e) => showPop(e, r, r.type)}
                   onMouseMove={posPop}

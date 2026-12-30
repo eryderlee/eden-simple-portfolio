@@ -35,7 +35,7 @@ const SKILLS: Skill[] = [
 
   // Frontend
   { name: 'React', group: 'Frontend', tier: 'expert', projects: ['Baseaim', 'ClientHub', 'Airtable Clone', 'MVPcommunity', 'Portfolio'] },
-  { name: 'Next.js', group: 'Frontend', tier: 'expert', projects: ['Baseaim', 'ClientHub', 'MVPcommunity', 'RyderAgency', 'Portfolio'] },
+  { name: 'Next.js', group: 'Frontend', tier: 'expert', projects: ['Baseaim', 'ClientHub', 'MVPcommunity', 'Ryder Digital', 'Portfolio'] },
   { name: 'Tailwind CSS', group: 'Frontend', tier: 'expert', projects: ['Baseaim', 'ClientHub', 'Portfolio'] },
   { name: 'GSAP', group: 'Frontend', tier: 'proficient', projects: ['Portfolio', 'Baseaim'] },
   { name: 'TanStack Query', group: 'Frontend', tier: 'familiar', projects: ['Airtable Clone'] },

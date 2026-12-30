@@ -1,5 +1,6 @@
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
+import Studio from '@/components/sections/Studio';
 import Projects from '@/components/sections/Projects';
 import BelowFold from '@/components/sections/BelowFold';
 import Footer from '@/components/layout/Footer';
@@ -10,7 +11,8 @@ export default function Home() {
   return (
     <main>
       {/* Single ASCII instance spans Hero + About seamlessly, fades before ticker */}
-      <div className="relative">
+      {/* z-[2] keeps this text above the crimson glow rising out of Studio */}
+      <div className="relative z-[2]">
         <AsciiBackground opacity={0.24} maskBottom="130px" />
 
         {/* Dramatic lighting — spans Hero + About as one continuous effect */}
@@ -28,6 +30,7 @@ export default function Home() {
       </div>
       <div className="relative">
         <ScrollLine />
+        <Studio />
         <Projects />
         <BelowFold />
       </div>
