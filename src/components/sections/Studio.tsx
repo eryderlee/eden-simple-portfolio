@@ -6,6 +6,7 @@ import { Crimson_Pro } from 'next/font/google';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EMAIL, STUDIO_URL } from '@/lib/site';
+import StudioServices from './StudioServices';
 import styles from './Studio.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,17 +19,12 @@ const crimson = Crimson_Pro({
   preload: false, // the section sits well below the first screen
 });
 
-const SERVICES = [
-  'Websites built to bring in enquiries',
-  'A client dashboard for bookings, ads and jobs',
-  'Automation and local SEO',
-];
-
 export default function Studio() {
   const sectionRef = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
   const creamRef = useRef<HTMLDivElement>(null);
   const dragonRef = useRef<HTMLImageElement>(null);
+  const servicesRef = useRef<HTMLUListElement>(null);
   const shotRef = useRef<HTMLElement>(null);
 
   /* Everything is visible without this. It only adds the spread and drift, and
@@ -56,6 +52,15 @@ export default function Studio() {
         y: -50,
         ease: 'none',
         scrollTrigger: { trigger: section, start: 'top bottom', end: 'top -60%', scrub: 0.6 },
+      });
+
+      gsap.fromTo(servicesRef.current!.children, { y: 60, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: { trigger: servicesRef.current, start: 'top 88%', once: true },
       });
 
       gsap.fromTo(shotRef.current, { y: 70 }, {
@@ -93,25 +98,20 @@ export default function Studio() {
           </h2>
 
           <div className={styles.row}>
-            <div>
-              <p className={`${crimson.className} ${styles.lede}`}>
-                I run a studio that gets local service businesses found, then booked.
-              </p>
-              <div className={`${crimson.className} ${styles.actions}`}>
-                <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
-                  Visit the studio
-                </a>
-                <a href={`mailto:${EMAIL}`} data-cursor="EMAIL" className={styles.secondary}>
-                  Email me
-                </a>
-              </div>
+            <p className={`${crimson.className} ${styles.lede}`}>
+              I run a studio that gets local service businesses found, then booked.
+            </p>
+            <div className={`${crimson.className} ${styles.actions}`}>
+              <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
+                Visit the studio
+              </a>
+              <a href={`mailto:${EMAIL}`} data-cursor="EMAIL" className={styles.secondary}>
+                Email me
+              </a>
             </div>
-            <ul className={styles.services}>
-              {SERVICES.map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
           </div>
+
+          <StudioServices headingClass={crimson.className} listRef={servicesRef} />
         </div>
       </div>
 
@@ -119,9 +119,9 @@ export default function Studio() {
         <div className={styles.frame}>
           <Image
             src="/images/ryder-dashboard-overview.webp"
-            alt="The Ryder Digital client dashboard for a demo decking business, showing revenue, jobs, enquiries, bookings and the week ahead"
-            width={1440}
-            height={896}
+            alt="The Ryder Digital client dashboard for a demo decking business, showing revenue for the month, visits, new clients, enquiries and what to do next"
+            width={1456}
+            height={819}
             sizes="(max-width: 767px) 800px, 1200px"
           />
         </div>

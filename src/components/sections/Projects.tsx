@@ -352,7 +352,7 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     label: 'FLAGSHIP · CLIENT DASHBOARD',
     labelColor: 'text-[#3b82f6]',
     name: 'Ryder Digital Client Dashboard',
-    description: "The dashboard my studio's clients log in to. Enquiries, bookings, jobs, phone, ad results and monthly reports in one place, with each business kept separate. Shown here on demo data.",
+    description: "The dashboard my studio's clients log in to. Enquiries, bookings, jobs, messages, calls and ad results in one place, with each business kept separate. Shown here on demo data.",
     tech: ['Next.js 16', 'Prisma', 'PostgreSQL', 'NextAuth', 'Stripe', 'Sentry'],
     links: [
       { label: 'Visit the Studio', url: STUDIO_URL },
@@ -360,9 +360,9 @@ const FEATURED_ITEMS: FeaturedItem[] = [
     status: 'LIVE PRODUCT',
     statusColor: 'bg-[#22c55e]',
     aspectRatio: '16:9',
-    mediaLabel: 'Meta ads report',
-    mediaFile: 'client dashboard, demo data',
-    imageSrc: '/images/ryder-dashboard-ads.webp',
+    mediaLabel: 'Dashboard walkthrough',
+    mediaFile: 'ryder-dashboard.mp4',
+    videoSrc: '/videos/featured/ryder-dashboard.mp4',
     isHero: true,
   },
   {
