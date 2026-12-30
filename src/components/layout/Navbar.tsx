@@ -37,7 +37,7 @@ export default function Navbar() {
         />
 
         {/* Col 2: Desktop links — naturally centered */}
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-10">
           {NAV_LINKS.map((link) => (
             <li key={link}>
               <ScrambleLink

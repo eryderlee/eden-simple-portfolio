@@ -84,7 +84,7 @@ const SearchDrawing = (
 const SERVICES: { title: string; line: string; drawing: ReactNode; dark?: boolean }[] = [
   { title: 'Websites', line: 'Built to turn a visit into an enquiry.', drawing: WebsiteDrawing },
   { title: 'Client dashboard', line: 'Bookings, ads, jobs and messages in one place.', drawing: DashboardDrawing, dark: true },
-  { title: 'Automation and local SEO', line: 'Found first on the map, with every missed call followed up.', drawing: SearchDrawing },
+  { title: 'Automation and local SEO', line: 'Show up on the map, and follow up every missed call.', drawing: SearchDrawing },
 ];
 
 export default function StudioServices({ headingClass, listRef }: { headingClass: string; listRef: Ref<HTMLUListElement> }) {
