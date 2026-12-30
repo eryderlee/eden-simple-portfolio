@@ -1122,7 +1122,7 @@ const contactStyles = `
       letter-spacing: 0.24em;
     }
     #contact .crv-email-val  {
-      font-size: clamp(1.4rem, 7vw, 2rem);
+      font-size: clamp(1rem, 6vw, 2rem);
       letter-spacing: -0.02em;
       white-space: nowrap;
     }

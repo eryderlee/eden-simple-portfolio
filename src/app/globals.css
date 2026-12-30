@@ -71,6 +71,17 @@ body {
   z-index: 0;
 }
 
+/* The grain fades out next to Studio, so its glow has no hard edge. */
+#about::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 420px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 420px), transparent);
+}
+
+#projects::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 480px);
+  mask-image: linear-gradient(to bottom, transparent, #000 480px);
+}
+
 /* ── Ticker / marquee animation ──────────────────────────── */
 @keyframes ticker {
   from { transform: translateX(0); }

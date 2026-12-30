@@ -4,6 +4,7 @@
 .section {
   position: relative;
   padding-top: 300px;
+  overflow-x: clip; /* the dragon hangs off the right edge */
   color: #1a1a1a;
 }
 
@@ -244,7 +245,7 @@
   .frame img {
     width: 800px;
     max-width: none;
-    margin-left: -148px;
+    margin: -34px 0 0 -148px;
   }
 
   .caption {
